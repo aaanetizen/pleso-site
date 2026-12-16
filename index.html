@@ -373,7 +373,7 @@ footer{border-top:1px solid var(--line);padding-top:clamp(56px,8vw,110px);paddin
 <div class="loader" id="loader" aria-hidden="true"><div class="logo">PLESO</div><div class="pct num" id="pct">000</div></div>
 
 <header class="hdr wrap on-img" id="hdr">
-  <a class="logo" href="#home" aria-label="PLESO, на головну">PLESO <small>Diamant Unipool · Україна</small></a>
+  <a class="logo" href="#home" aria-label="PLESO, на головну">PLESO</a>
   <nav class="nav" aria-label="Головна навігація">
     <a href="#home" data-to="komplektatsii">Комплектації</a>
     <a href="#dostavka">Доставка і монтаж</a>
@@ -631,9 +631,8 @@ function viewHome(){
   return `
   <section class="hero" id="hero">
     ${slides}
-    <div class="badge wrap"><span class="lbl">Офіційний дилер Diamant Unipool в Україні</span></div>
     <div class="cap wrap">
-      <h1 class="disp">${lines(["Басейн.","Частина дому."])}</h1>
+      <h1 class="disp">${lines(["Офіційний дилер","Diamant Unipool"])}</h1>
       <div class="meta">
         <div class="counter num"><span id="hcount">01</span><span class="bar"><i id="hbar"></i></span><span>03</span></div>
         <span class="lbl" id="hname">${PK.komfort.name} · ${PK.komfort.type.toLowerCase()}</span>
