@@ -153,10 +153,15 @@ main.out{opacity:0}
   .row .thumb{display:block;grid-column:1/-1;order:-1;aspect-ratio:16/10;overflow:hidden}
   .row .thumb img{width:100%;height:100%;object-fit:cover}
 }
-.peek{position:fixed;z-index:40;width:min(24vw,340px);aspect-ratio:4/3;pointer-events:none;overflow:hidden;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .35s var(--ease),transform .5s var(--ease);left:0;top:0}
+.peek{position:fixed;z-index:40;width:min(26vw,380px);aspect-ratio:4/3;pointer-events:none;overflow:hidden;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .35s var(--ease),transform .5s var(--ease);left:0;top:0}
 .peek.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .peek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
 .peek img.on{opacity:1}
+/* on the package list the photo slides UNDER the text and is veiled with the page colour, so the text stays readable */
+.peek.under{z-index:-1}
+.peek.under::after{content:"";position:absolute;inset:0;background:var(--bg);opacity:.42;z-index:1}
+body.peeking .index .row .spec,body.peeking .index .row .n,body.peeking .index .row small{color:var(--fg)}
+body.peeking .index .row>*:not(.thumb){text-shadow:0 0 6px var(--bg),0 0 2px var(--bg)}
 @media (hover:none),(max-width:800px){.peek{display:none}}
 
 /* cursor */
@@ -979,15 +984,17 @@ function startHero(){
 const peek=$("#peek"), cur=$("#cur");
 let mx=0,my=0,px=0,py=0,cx=0,cy=0;
 addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY},{passive:true});
-function hidePeek(){peek.classList.remove("show");cur.classList.remove("on")}
+function hidePeek(){peek.classList.remove("show");cur.classList.remove("on");document.body.classList.remove("peeking")}
 document.addEventListener("mouseleave",hidePeek);
 addEventListener("blur",hidePeek);
 function bindPeek(){
   $$("[data-peek]",app).forEach(el=>{
     el.addEventListener("mouseenter",()=>{let img=[...peek.children].find(i=>i.dataset.src===el.dataset.peek);
       if(!img){img=new Image();img.src=el.dataset.peek;img.dataset.src=el.dataset.peek;img.alt="";peek.append(img)}
-      [...peek.children].forEach(i=>i.classList.toggle("on",i===img));peek.classList.add("show")});
-    el.addEventListener("mouseleave",()=>peek.classList.remove("show"));
+      [...peek.children].forEach(i=>i.classList.toggle("on",i===img));
+      const under=!!el.closest(".index");peek.classList.toggle("under",under);document.body.classList.toggle("peeking",under);
+      peek.classList.add("show")});
+    el.addEventListener("mouseleave",()=>{peek.classList.remove("show");document.body.classList.remove("peeking")});
   });
   $$("[data-cursor]",app).forEach(el=>{
     el.addEventListener("mouseenter",()=>{cur.textContent=el.dataset.cursor;cur.classList.add("on")});
@@ -995,12 +1002,9 @@ function bindPeek(){
   });
 }
 function loop(){
-  // preview sits above the cursor (or below near the top) so the hovered row stays readable
-  const pw=peek.offsetWidth,ph=peek.offsetHeight,gap=60,top=$("#hdr").offsetHeight+12;
-  const tx=Math.min(Math.max(mx,pw/2+16),innerWidth-pw/2-16);
-  const ty=(my-gap-ph>top)?my-gap-ph/2:my+gap+ph/2;
-  if(!peek.classList.contains("show")){px=tx;py=ty}
-  px+=(tx-px)*.14;py+=(ty-py)*.14;cx+=(mx-cx)*.25;cy+=(my-cy)*.25;
+  // photo and "Дивитись" circle move together: circle always in the centre of the photo
+  if(!peek.classList.contains("show")&&!cur.classList.contains("on")){px=mx;py=my}
+  px+=(mx-px)*.16;py+=(my-py)*.16;cx=px;cy=py;
   peek.style.left=px+"px";peek.style.top=py+"px";
   cur.style.transform=`translate(${cx}px,${cy}px) scale(${cur.classList.contains("on")?1:0})`;
   // parallax
