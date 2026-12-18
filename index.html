@@ -573,13 +573,14 @@ function planSVG(key){
 }
 
 function formHTML(id, pkgKey){
-  const opts = ORDER.map(k=>`<option value="${k}" ${k===pkgKey?"selected":""}>${PK[k].name} · від ${eur(PK[k].price)}</option>`).join("");
+  const SIZES=["4 × 3","5 × 3","6 × 3","6 × 3,5","7 × 3","7 × 3,5","8 × 3","8 × 3,5","9 × 3","9 × 3,5","10 × 3","10 × 3,5"];
+  const opts = (pkgKey?"":`<option value="" selected>Ще не визначився</option>`)+SIZES.map(z=>`<option value="${z} м" ${pkgKey&&z==="5 × 3"?"selected":""}>${z} м</option>`).join("");
   return `<form class="form" id="${id}" novalidate>
     <div class="field"><label for="${id}-name">Ім’я</label><input id="${id}-name" name="name" autocomplete="name" required></div>
     <div class="field"><label for="${id}-contact">Телефон або email</label><input id="${id}-contact" name="contact" autocomplete="tel" required></div>
     <div class="field"><label for="${id}-city">Місто або область</label><input id="${id}-city" name="city" autocomplete="address-level2"></div>
-    <div class="field"><label for="${id}-pkg">Комплектація</label><select id="${id}-pkg" name="pkg">${opts}<option value="custom" ${!pkgKey?"selected":""}>Інший розмір / не визначився</option></select></div>
-    <div class="field full"><label for="${id}-msg">Кілька слів про ділянку</label><textarea id="${id}-msg" name="msg" placeholder="Бажаний розмір, коли плануєте, що вже є на ділянці"></textarea></div>
+    <div class="field"><label for="${id}-size">Бажаний розмір</label><select id="${id}-size" name="size">${opts}</select>${pkgKey?`<input type="hidden" name="pkg" value="${pkgKey}">`:""}</div>
+    <div class="field full"><label for="${id}-msg">Кілька слів про ділянку</label><textarea id="${id}-msg" name="msg" placeholder="Опишіть свій басейн мрії!"></textarea></div>
     <div class="field full"><label for="${id}-file">Фото або план ділянки, за бажанням</label><input id="${id}-file" name="file" type="file" accept="image/*,.pdf"></div>
     <div class="field full err" id="${id}-err" role="alert"></div>
     <div class="full row-btns" style="align-items:center;justify-content:space-between">
@@ -601,9 +602,11 @@ function bindForm(id, getConfig){
     const p=PK[v.pkg];
     const L=["Запит з сайту "+CONFIG.brand,
       "Ім’я: "+v.name.trim(),"Контакт: "+v.contact.trim(),"Місто: "+(v.city.trim()||"не вказано"),
-      "Комплектація: "+(p?p.name+" · 5 × 3 м":"інший розмір / підбір")];
+      "Бажаний розмір: "+(v.size||"ще не визначився")];
+    if(p)L.push("Комплектація: "+p.name);
     if(cfg){L.push("Опції: "+(cfg.chosen.length?cfg.chosen.map(o=>o.t+" ("+eur(o.p)+")").join("; "):"без опцій"));L.push("Орієнтовна вартість: "+eur(cfg.total)+(cfg.calc?" + позиції за розрахунком":""))}
     else if(p){L.push("Орієнтовна вартість: від "+eur(p.price))}
+    if(p&&v.size&&v.size!=="5 × 3 м")L.push("Ціна вище — для 5 × 3 м; для розміру "+v.size+" розрахуємо окремо.");
     if(v.msg.trim())L.push("Коментар: "+v.msg.trim());
     if(v.file&&v.file.name)L.push("Файл: "+v.file.name);
     const text=L.join("\n");
@@ -799,7 +802,7 @@ function viewPackage(k){
   </section>
 
   <section class="sec tight wrap" id="req">
-    <div class="sec-head"><span class="lbl">Запит</span><h2 class="rv">Обговорімо ${p.name.toLowerCase()}.</h2></div>
+    <div class="sec-head"><span class="lbl">Запит</span><h2 class="rv">Обговорімо комплектацію «${p.name}»</h2></div>
     ${formHTML("f-pkg",k)}
   </section>
 
