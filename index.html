@@ -666,7 +666,7 @@ function viewHome(){
       <button type="button" data-f="over" aria-pressed="false">Переливні<sup>2</sup></button>
     </div>
     <div class="index">${rows}
-      <a class="row rv" href="#kontakty" data-cat="custom" data-peek="${IMG("montazh.jpg")}" data-cursor="Запитати">
+      <a class="row rv" href="#inshyi-rozmir" data-cat="custom" data-peek="${IMG("montazh.jpg")}" data-cursor="Дивитись">
         <span class="n">04 — на замовлення</span><span class="thumb"><img src="${IMG("montazh.jpg")}" alt="" loading="lazy"></span>
         <h3>Інший розмір</h3><span class="spec">Від 4 × 3 до 10 × 3,5 м · скімерні й переливні · окремостоячі для тераси</span>
         <span class="price"><small>ціна</small>за розрахунком</span><span class="arr" aria-hidden="true">→</span></a>
@@ -900,10 +900,42 @@ function viewContacts(){
   </section>`;
 }
 
+function viewCustom(){
+  return `
+  <section class="ph-top wrap">
+    <span class="lbl">04 · на замовлення</span>
+    <h1 class="disp" style="margin-top:18px">${lines(["Інший розмір"])}</h1>
+  </section>
+  <section class="sec wrap" style="padding-top:clamp(28px,4vw,48px)">
+    <div class="split">
+      <div class="ph clip" style="aspect-ratio:7/5"><img src="${IMG("montazh.jpg")}" alt="Встановлення сталевої чаші краном"></div>
+      <div style="display:flex;flex-direction:column;gap:22px">
+        <p class="statement rv" style="font-size:clamp(24px,2.6vw,38px)">5 × 3 м — це лише найпопулярніший готовий формат. <em>Чаші Diamant Unipool виготовляють і в інших розмірах: під вашу ділянку, терасу чи схил.</em></p>
+        <p class="rv" style="color:var(--muted);margin:0;max-width:52ch">Напишіть бажані габарити або скиньте план ділянки, і ми прорахуємо ваш варіант.</p>
+      </div>
+    </div>
+  </section>
+  <section class="sec tight wrap">
+    <div class="sec-head"><span class="lbl">Розміри</span><h2 class="rv">Що можна замовити</h2></div>
+    <div class="cmp-wrap rv" style="border-top:0"><table class="resp">
+      <thead><tr><th>Тип</th><th>Розміри</th></tr></thead>
+      <tbody>
+        <tr><td>Скімерна чаша</td><td>Від 4 × 3 до 10 × 3,5 м</td></tr>
+        <tr><td>Переливна чаша</td><td>Від 4 × 3 до 9 × 3,3 м</td></tr>
+        <tr><td>Вбудована або окремостояча</td><td>Заглиблена в ґрунт, на схилі або окремостояча для тераси</td></tr>
+      </tbody></table></div>
+    <p class="lbl" style="margin-top:18px">Ціна — за розрахунком після огляду ділянки або плану.</p>
+  </section>
+  <section class="sec tight wrap">
+    <div class="sec-head"><span class="lbl">Запит</span><h2 class="rv">Розкажіть про простір</h2></div>
+    ${formHTML("f-contact",null)}
+  </section>`;
+}
+
 function footerHTML(){
   return `<div class="f-grid">
     <div><h4>PLESO</h4><p style="max-width:34ch;color:var(--muted)">Басейни з нержавіючої сталі для приватних домів. Офіційний дилер Diamant Unipool в Україні.</p></div>
-    <div><h4>Комплектації</h4>${ORDER.map(k=>`<a href="#${k}">${PK[k].name}</a>`).join("")}<a href="#kontakty">Інший розмір</a></div>
+    <div><h4>Комплектації</h4>${ORDER.map(k=>`<a href="#${k}">${PK[k].name}</a>`).join("")}<a href="#inshyi-rozmir">Інший розмір</a></div>
     <div><h4>Інформація</h4><a href="#dostavka">Доставка і монтаж</a><a href="#pro-nas">Про нас</a><a href="#kontakty">Контакти</a></div>
     <div><h4>Зв’язок</h4><p class="num">${esc(CONFIG.phone)}</p><p>${esc(CONFIG.email)}</p><p>${esc(CONFIG.telegram)}</p></div>
   </div>
@@ -912,8 +944,8 @@ function footerHTML(){
 }
 
 /* ---------- router ---------- */
-const ROUTES={home:viewHome,bazova:()=>viewPackage("bazova"),komfort:()=>viewPackage("komfort"),relaks:()=>viewPackage("relaks"),dostavka:viewDelivery,"pro-nas":viewAbout,kontakty:viewContacts};
-const TITLES={home:"PLESO — басейни з нержавіючої сталі",bazova:"Базова — PLESO",komfort:"Комфорт — PLESO",relaks:"Релакс — PLESO",dostavka:"Доставка і монтаж — PLESO","pro-nas":"Про нас — PLESO",kontakty:"Контакти — PLESO"};
+const ROUTES={home:viewHome,bazova:()=>viewPackage("bazova"),komfort:()=>viewPackage("komfort"),relaks:()=>viewPackage("relaks"),dostavka:viewDelivery,"pro-nas":viewAbout,kontakty:viewContacts,"inshyi-rozmir":viewCustom};
+const TITLES={"inshyi-rozmir":"Інший розмір — PLESO",home:"PLESO — басейни з нержавіючої сталі",bazova:"Базова — PLESO",komfort:"Комфорт — PLESO",relaks:"Релакс — PLESO",dostavka:"Доставка і монтаж — PLESO","pro-nas":"Про нас — PLESO",kontakty:"Контакти — PLESO"};
 let current=null, heroTimer=null, pendingAnchor=null;
 const app=$("#app");
 
