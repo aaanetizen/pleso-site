@@ -58,7 +58,7 @@ h1,h2,h3{text-wrap:balance}
 .nav{display:flex;gap:28px;align-items:center;font-size:14px}
 .nav a{position:relative;padding-block:4px}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
-.nav a:hover::after,.nav a.cur::after{transform:scaleX(1);transform-origin:left}
+.nav a:hover::after,.nav a.active::after{transform:scaleX(1);transform-origin:left}
 .nav .cta{border:1px solid currentColor;padding:9px 16px;border-radius:40px;transition:background .3s,color .3s}
 .nav .cta::after{display:none}
 .nav .cta:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
@@ -915,7 +915,7 @@ function route(){
     app.innerHTML=ROUTES[key]();
     current=key;
     document.title=TITLES[key];
-    $$(".nav a").forEach(a=>a.classList.toggle("cur",a.getAttribute("href")==="#"+key && !a.dataset.to));
+    $$(".nav a").forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+key && !a.dataset.to));
     window.scrollTo(0,0);
     setup(key);
     if(pendingAnchor){const t=document.getElementById(pendingAnchor);pendingAnchor=null;if(t)setTimeout(()=>t.scrollIntoView({behavior:reduce?"auto":"smooth"}),first?0:120)}
