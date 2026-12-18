@@ -144,6 +144,14 @@ main.out{opacity:0}
 .row:hover h3{transform:translateX(14px)}
 .row:hover .arr{transform:translateX(6px) rotate(-45deg)}
 .row .thumb{display:none}
+/* accent row: custom size */
+.row.custom{margin-top:clamp(14px,2vw,24px);padding-inline:clamp(16px,2vw,28px);border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:6px;background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.row.custom h3,.row.custom .price{color:var(--accent)}
+.row.custom h3{white-space:nowrap;font-size:clamp(30px,4.2vw,60px)}
+.row.custom .n,.row.custom .price small{color:color-mix(in srgb,var(--accent) 75%,var(--fg))}
+.row.custom .arr{display:grid;place-items:center;width:44px;height:44px;margin-left:-6px;border-radius:50%;background:var(--accent);color:var(--accent-fg);font-size:18px}
+.row.custom:hover{background:color-mix(in srgb,var(--accent) 18%,transparent)}
+@media (max-width:800px){.row.custom .arr{display:none}}
 .row.hide{display:none}
 @media (max-width:800px){
   .row{grid-template-columns:1fr auto;gap:10px 16px}
@@ -665,7 +673,7 @@ function viewHome(){
       <button type="button" data-f="over" aria-pressed="false">Переливні<sup>2</sup></button>
     </div>
     <div class="index">${rows}
-      <a class="row rv" href="#inshyi-rozmir" data-cat="custom" data-peek="${IMG("montazh.jpg")}" data-cursor="Дивитись">
+      <a class="row rv custom" href="#inshyi-rozmir" data-cat="custom" data-peek="${IMG("montazh.jpg")}" data-cursor="Дивитись">
         <span class="n">04 — на замовлення</span><span class="thumb"><img src="${IMG("montazh.jpg")}" alt="" loading="lazy"></span>
         <h3>Інший розмір</h3><span class="spec">Від 4 × 3 до 10 × 3,5 м · скімерні й переливні · окремостоячі для тераси</span>
         <span class="price"><small>ціна</small>за розрахунком</span><span class="arr" aria-hidden="true">→</span></a>
